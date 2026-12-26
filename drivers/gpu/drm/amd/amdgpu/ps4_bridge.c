@@ -731,14 +731,14 @@ int ps4_bridge_get_modes(struct drm_connector *connector)
 	struct drm_display_mode *newmode;
 	pr_debug("ps4_bridge_get_modes\n");
 
-	newmode = drm_mode_duplicate(dev, &mode_1080p);
-	drm_mode_probed_add(connector, newmode);
-
-	newmode = drm_mode_duplicate(dev, &mode_1080p120);
-	drm_mode_probed_add(connector, newmode);
-
-	//newmode = drm_mode_duplicate(dev, &mode_720p);
+	//newmode = drm_mode_duplicate(dev, &mode_1080p);
 	//drm_mode_probed_add(connector, newmode);
+
+	//newmode = drm_mode_duplicate(dev, &mode_1080p120);
+	drm_mode_probed_add(connector, newmode);
+
+	newmode = drm_mode_duplicate(dev, &mode_720p);
+	drm_mode_probed_add(connector, newmode);
 	//newmode = drm_mode_duplicate(dev, &mode_480p);
 	//drm_mode_probed_add(connector, newmode);
 
@@ -784,7 +784,8 @@ enum drm_mode_status ps4_bridge_mode_valid(struct drm_connector *connector,
 	int vic = drm_match_cea_mode(mode);
 
 	/* Allow anything that we can match up to a VIC (CEA modes) */
-	if (!vic || (vic != 16 && vic != 4 && vic != 63)) {
+	if (vic != 4) {
+		
 	// Might need to disable 63 (1920x1080-120Hz)
 
 	/*
