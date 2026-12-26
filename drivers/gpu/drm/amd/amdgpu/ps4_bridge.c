@@ -735,7 +735,7 @@ int ps4_bridge_get_modes(struct drm_connector *connector)
 	//drm_mode_probed_add(connector, newmode);
 
 	//newmode = drm_mode_duplicate(dev, &mode_1080p120);
-	drm_mode_probed_add(connector, newmode);
+	//drm_mode_probed_add(connector, newmode);
 
 	newmode = drm_mode_duplicate(dev, &mode_720p);
 	drm_mode_probed_add(connector, newmode);
