@@ -1,0 +1,26 @@
+name: Build PS4 720p Kernel
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar dependencias
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev gcc-11 g++-11 cpio kmod
+      - name: Configurar e Compilar bzImage
+        run: |
+          if [ -f arch/x86/configs/ps4_defconfig ]; then
+            make CC=gcc-11 ps4_defconfig
+          elif [ -f .config ]; then
+            make CC=gcc-11 olddefconfig
+          else
+            make CC=gcc-11 defconfig
+          fi
+          make CC=gcc-11 -j$(nproc) bzImage
+      - name: Upload bzImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: bzImage-720p
+          path: arch/x86/boot/bzImage
